@@ -1,0 +1,33 @@
+# 02. Diseño de la infraestructura
+
+## 1. Propuesta general
+
+Se propone una infraestructura inicial con un servidor Ubuntu Server 22.04 que aloja Apache, PHP y el motor de base de datos.
+
+El acceso administrativo se realiza mediante SSH y el tráfico se controla con UFW.
+
+## 2. Diagrama de red
+
+```mermaid
+flowchart TD
+    Internet((Internet))
+    Usuarios[Usuarios de la empresa y visitantes]
+    Router[Router / cortafuegos]
+    Server[Servidor Ubuntu Server 22.04]
+    Apache[Apache + PHP]
+    DB[(MySQL / MariaDB)]
+    SSH[Administración SSH]
+    Monitor[Netdata]
+    Backup[Almacenamiento de copias]
+
+    Internet --> Router
+    Usuarios --> Router
+    Router -->|HTTP / HTTPS| Apache
+    Apache --> DB
+    Administrador[Administrador] -->|SSH| SSH
+    SSH --> Server
+    Server --> Apache
+    Server --> DB
+    Server --> Monitor
+    DB -->|Copias programadas| Backup
+```
