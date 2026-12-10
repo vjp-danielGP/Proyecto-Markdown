@@ -22,12 +22,15 @@ flowchart TD
 
     Internet --> Router
     Usuarios --> Router
-    Router -->|HTTP / HTTPS| Apache
-    Apache --> DB
-    Administrador[Administrador] -->|SSH| SSH
+    Administrador --> Router --> |SSH (22)| Servidor
+
+    Router --> |HTTP (80) / HTTPS (443)| Apache
+    Apache --> DB (conexión interna)
     SSH --> Server
     Server --> Apache
     Server --> DB
     Server --> Monitor
     DB -->|Copias programadas| Backup
 ```
+
+La base de datos solo permitirá conexiones internas desde el servidor web Apache. No estará expuesta directamente a Internet, evitando así accesos externos no autorizados.
