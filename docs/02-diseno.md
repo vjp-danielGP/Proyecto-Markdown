@@ -14,6 +14,7 @@ flowchart TD
     Usuarios[Usuarios de la empresa y visitantes]
     Router[Router / cortafuegos]
     Server[Servidor Ubuntu Server 21.04]
+    Certbot para SSL
     Apache[Apache + PHP]
     DB[(MySQL / MariaDB)]
     SSH[Administración SSH]
