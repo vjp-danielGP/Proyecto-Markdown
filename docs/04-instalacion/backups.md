@@ -22,6 +22,16 @@ No se deben incluir contraseñas en texto claro dentro de las copias almacenadas
 | Archivos web | Diaria | 7 copias diarias. |
 | Copia completa | Semanal | 4 copias semanales. |
 
+### Justificación de la periodicidad
+
+Se establece una frecuencia diaria para las bases de datos y los archivos web porque contienen información que puede cambiar durante la actividad habitual de la empresa.
+
+De esta forma, se dispone de una copia reciente y se reduce la posible pérdida de información ante un fallo.
+
+También se realizan copias completas semanales para conservar versiones de referencia de toda la infraestructura y facilitar su recuperación.
+
+Esta combinación permite disponer de copias recientes y de otras que cubren periodos más amplios.
+
 Esta política es una propuesta inicial. El cliente deberá confirmar los periodos de retención, el horario y el tiempo máximo aceptable de pérdida de datos.
 
 ## 4. Exportar las bases de datos
@@ -80,8 +90,27 @@ La automatización definitiva debe incluir:
 - Registro de errores y resultados.
 - Copia externa y comprobaciones de integridad.
 
+### Política de conservación y eliminación
+
+Se establece inicialmente el siguiente periodo de conservación:
+
+- Copias diarias: se conservarán durante 7 días.
+- Copias semanales: se conservarán durante 4 semanas.
+
+Cuando se supere el periodo establecido, se eliminarán las copias más antiguas para liberar espacio de almacenamiento.
+
+La eliminación se realizará durante el proceso de rotación, comprobando previamente que existen copias más recientes y válidas.
+
 ## 9. Pruebas
 
 Una copia no se considera válida únicamente porque el comando haya terminado.
 
 Se debe realizar una restauración de prueba y verificar que la aplicación puede consultar los datos recuperados.
+
+Después de restaurar una copia de seguridad se comprobará:
+
+- Que los archivos se han recuperado correctamente.
+- Que las bases de datos contienen la información esperada.
+- Que los servicios necesarios funcionan correctamente.
+- Que la aplicación puede acceder a las bases de datos.
+- Que la página web funciona correctamente.
